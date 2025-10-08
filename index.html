@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Технохим - эксперты по сертификации ТР ТС</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1d1d1f;
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Фоновые изображения */
+        .background-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+        }
+
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: grayscale(100%) brightness(0.6);
+        }
+
+        .bg-1 {
+            background-image: url('1.jpg');
+            opacity: 0.6;
+        }
+
+        .bg-2 {
+            background-image: url('2.jpg');
+            opacity: 0.4;
+            transform: scale(1.1);
+        }
+
+        .bg-3 {
+            background-image: url('3.jpg');
+            opacity: 0.3;
+            transform: scale(1.05);
+        }
+
+        /* Основной контент */
+        .main-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Liquid Glass Header */
+        .header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 18px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1d1d1f;
+            letter-spacing: -0.8px;
+        }
+
+        .logo span {
+            color: #666668;
+            font-weight: 600;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            transform: translateY(-1px);
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 4px;
+            margin-left: 20px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            color: #1d1d1f;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .lang-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 200px 0 120px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 28px;
+            padding: 70px 50px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #1d1d1f 0%, #444446 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .hero-title-line1 {
+            display: block;
+            font-size: 2.8rem;
+        }
+
+        .hero-title-line2 {
+            display: block;
+            font-size: 2.8rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666668;
+            margin-bottom: 30px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .company-info {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 14px 24px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            display: inline-block;
+            font-size: 0.95rem;
+            color: #666668;
+            font-weight: 500;
+        }
+
+        /* Liquid Glass Sections */
+        .section {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 26px;
+            margin: 60px auto;
+            padding: 70px 50px;
+            max-width: 1000px;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1d1d1f;
+            letter-spacing: -0.8px;
+        }
+
+        .section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1d1d1f;
+            text-align: center;
+        }
+
+        .section p {
+            margin-bottom: 20px;
+            color: #1d1d1f;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* Компетенции - ПОЛНОСТЬЮ ПРОЗРАЧНЫЕ КВАДРАТЫ С ЖИРНЫМ ЧЕРНЫМ КОНТУРОМ */
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .competency-card {
+            background: transparent;
+            border: 3px solid #000000;
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 2;
+            transform-origin: center;
+        }
+
+        .competency-card.wide {
+            grid-column: 1 / -1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .competency-card:hover {
+            transform: scale(1.125);
+            z-index: 100;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .competency-card.wide:hover {
+            transform: scale(1.05);
+        }
+
+        .competency-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .competency-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #000000;
+            font-weight: 700;
+        }
+
+        .competency-card p {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        /* Опыт работы */
+        .experience-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .experience-item {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateX(5px);
+        }
+
+        .experience-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        /* Преимущества */
+        .advantages-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .advantage-item {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .advantage-item:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateX(5px);
+        }
+
+        .advantage-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        /* Отзывы */
+        .reviews-section {
+            background: transparent;
+            backdrop-filter: none;
+            border: none;
+            box-shadow: none;
+            padding: 80px 50px 70px;
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+
+        .reviews-section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 80px;
+            color: #000000;
+            letter-spacing: -0.8px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .review-thumb {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Поворот конкретных изображений */
+        .review-thumb[src="2r.jpg"],
+        .review-thumb[src="3r.jpg"] {
+            transform: rotate(-90deg);
+        }
+
+        .review-thumb:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        /* Для повернутых изображений при наведении */
+        .review-thumb[src="2r.jpg"]:hover,
+        .review-thumb[src="3r.jpg"]:hover {
+            transform: rotate(-90deg) scale(1.05);
+            z-index: 10;
+        }
+
+        /* Модальное окно для отзывов */
+        .review-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        .review-modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Поворот для конкретных изображений в модальном окне */
+        .review-modal-content.rotated {
+            transform: translate(-50%, -50%) rotate(-90deg);
+        }
+
+        .review-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 1001;
+        }
+
+        .review-modal-close:hover {
+            color: #ccc;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Контакты */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(35px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 12px 35px rgba(0, 0, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #8b8b8d 0%, #a8a8aa 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        .contact-position {
+            color: #666668;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .contact-info {
+            margin-bottom: 12px;
+            color: #1d1d1f;
+            font-weight: 500;
+        }
+
+        .contact-link {
+            color: #666668;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            color: #1d1d1f;
+        }
+
+        .phone-number {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin: 25px 0;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            padding: 15px 30px;
+            border-radius: 14px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* Кнопка "В начало" */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top svg {
+            width: 24px;
+            height: 24px;
+            fill: #1d1d1f;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(25px);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 40px 0;
+            margin-top: 80px;
+            text-align: center;
+            color: #666668;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .hero {
+                padding: 160px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-title-line1,
+            .hero-title-line2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content {
+                padding: 40px 25px;
+            }
+            
+            .section {
+                padding: 40px 25px;
+                margin: 40px 20px;
+            }
+            
+            .reviews-section {
+                padding: 60px 25px 40px;
+                margin: 30px 20px;
+            }
+            
+            .reviews-section h2 {
+                margin-bottom: 50px;
+            }
+            
+            .contacts-grid,
+            .competencies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .competency-card.wide {
+                grid-column: 1;
+            }
+            
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .review-thumb {
+                height: 160px;
+            }
+            
+            .competency-card:hover {
+                transform: scale(1.09);
+            }
+            
+            .competency-card.wide:hover {
+                transform: scale(1.03);
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+            
+            .review-modal-content {
+                max-width: 95%;
+                max-height: 95%;
+            }
+            
+            .review-modal-close {
+                top: 10px;
+                right: 20px;
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .reviews-grid {
+                gap: 15px;
+            }
+            
+            .review-thumb {
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые изображения -->
+    <div class="background-wrapper">
+        <div class="bg-layer bg-1"></div>
+        <div class="bg-layer bg-2"></div>
+        <div class="bg-layer bg-3"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="logo">
+                    Техно<span>хим</span>
+                </div>
+                <nav class="nav">
+                    <a href="#about" data-lang="about">О компании</a>
+                    <a href="#competencies" data-lang="competencies">Наши компетенции</a>
+                    <a href="#advantages" data-lang="advantages">Наши преимущества</a>
+                    <a href="#experience" data-lang="experience">Опыт работы</a>
+                    <a href="#reviews" data-lang="reviews">Отзывы заказчиков</a>
+                    <a href="#contacts" data-lang="contacts">Контакты</a>
+                    
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="ru">RU</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="cn">中文</button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="company-info" data-lang="company-info">
+                        Обособленное подразделение ЗАО "ИЦ "Технохим"
+                    </div>
+                    <h1>
+                        <span class="hero-title-line1" data-lang="hero-title-line1">Эксперты по сертификации</span>
+                        <span class="hero-title-line2" data-lang="hero-title-line2">ТР ТС</span>
+                    </h1>
+                    <p data-lang="hero-description">Разработка технической документации</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- О компании -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 data-lang="about-title">О компании</h2>
+                <p data-lang="about-text1">
+                    Мы - ведущий центр сертификации (обособленное подразделение крупной инжиниринговой компании) с многолетним опытом работы в области подтверждения соответствия продукции требованиям технических регламентов Таможенного союза ТР ТС, особенно ТР ТС 032 (оборудование, работающее под избыточным давлением), в т.ч. для использования продукции на опасных производственных объектах (ОПО).
+                </p>
+                <p data-lang="about-text2">
+                    Наше подразделение предоставляет полный комплекс услуг по сертификации и разработке технической документации для различных отраслей промышленности.
+                </p>
+                <p data-lang="about-text3">
+                    Профессионализм наших специалистов и глубокое понимание нормативной базы позволяют нам эффективно решать задачи любой сложности.
+                </p>
+            </div>
+        </section>
+
+        <!-- Наши компетенции -->
+        <section id="competencies" class="section">
+            <div class="container">
+                <h2 data-lang="competencies-title">Наши компетенции</h2>
+                <p style="text-align: center; margin-bottom: 40px; color: #1d1d1f;" data-lang="competencies-description">
+                    Мы предлагаем полный спектр услуг в области сертификации и технической документации
+                </p>
+                
+                <div class="competencies-grid">
+                    <div class="competency-card">
+                        <div class="competency-icon">📋</div>
+                        <h4 data-lang="competency1-title">Сертификация ТР ТС и лабораторные испытания</h4>
+                        <p data-lang="competency1-text">Полный комплекс услуг по обязательной и добровольной сертификации продукции</p>
+                    </div>
+                    
+                    <div class="competency-card">
+                        <div class="competency-icon">🌍</div>
+                        <h4 data-lang="competency2-title">Разработка технической документации</h4>
+                        <p data-lang="competency2-text">Разработка технической документации по ГОСТ 34347, ГОСТ 2.610, ГОСТ 2.601 и д.р. с последующей языковой адаптацией на английский язык</p>
+                    </div>
+                    
+                    <div class="competency-card wide">
+                        <div class="competency-icon">📄</div>
+                        <h4 data-lang="competency3-title">Декларирование соответствия</h4>
+                        <p data-lang="competency3-text">Оформление деклараций соответствия требованиям ТР ТС, а так же ПП353</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Наши преимущества -->
+        <section id="advantages" class="section">
+            <div class="container">
+                <h2 data-lang="advantages-title">Наши преимущества</h2>
+                <div class="advantages-list">
+                    <div class="advantage-item">
+                        <p data-lang="advantages-text1">
+                            Мы предоставляем услуги "под ключ", а именно: разработка необходимых технических документов для сертификации, анализ предоставляемой заказчиком документации и ее корректировка (если необходима), разработка недостающих документов заказчика (в случае их отсутствия), организация технического аудита предприятия заказчика, где бы оно не находилось (в случае таких требований), организация доставки образцов продукции до лаборатории, в т.ч. процедуры таможенной очистки (у нас есть свои отделы логистики и таможенного оформления).
+                        </p>
+                        <p data-lang="advantages-text2">
+                            Владеем английским языком, в т.ч. техническом на уровне, необходимым для выполнения любых работ. 90% наших заказчиков, это Европейские, Американские, Азиатские компании, и не только.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Опыт работы -->
+        <section id="experience" class="section">
+            <div class="container">
+                <h2 data-lang="experience-title">Опыт работы</h2>
+                <div class="experience-list">
+                    <div class="experience-item">
+                        <h4 data-lang="experience1-title">30 лет на рынке инжиниринга и поставок оборудования</h4>
+                        <p data-lang="experience1-text">Многолетний опыт работы в инжиниринговой сфере</p>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <h4 data-lang="experience2-title">10 лет на рынке сертификации</h4>
+                        <p data-lang="experience2-text">Десятилетний опыт в области сертификации и разработки технических паспортов</p>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <h4 data-lang="experience3-title">400+ завершенных проектов по сертификации</h4>
+                        <p data-lang="experience3-text">Реализовано более 400 проектов по сертификации продукции</p>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <h4 data-lang="experience4-title">Сопровождение экспортных поставок в Россию и другие страны Таможенного союза</h4>
+                        <p data-lang="experience4-text">Специализация на рынках стран Евразийского экономического союза</p>
+                    </div>
+
+                    <div class="experience-item">
+                        <h4 data-lang="experience5-title">Референц лист предоставляется по запросу</h4>
+                        <p data-lang="experience5-text">Полный перечень выполненных проектов доступен для ознакомления</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Отзывы заказчиков -->
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <h2 data-lang="reviews-title">Отзывы заказчиков</h2>
+                <div class="reviews-grid">
+                    <img src="1r.jpg" alt="Отзыв 1" class="review-thumb">
+                    <img src="2r.jpg" alt="Отзыв 2" class="review-thumb">
+                    <img src="3r.jpg" alt="Отзыв 3" class="review-thumb">
+                    <img src="4r.jpg" alt="Отзыв 4" class="review-thumb">
+                    <img src="5r.jpg" alt="Отзыв 5" class="review-thumb">
+                    <img src="6r.jpg" alt="Отзыв 6" class="review-thumb">
+                </div>
+            </div>
+        </section>
+
+        <!-- Модальное окно для отзывов -->
+        <div id="reviewModal" class="review-modal">
+            <span class="review-modal-close">&times;</span>
+            <img class="review-modal-content" id="modalImage">
+        </div>
+
+        <!-- Контакты -->
+        <section id="contacts" class="section">
+            <div class="container">
+                <h2 data-lang="contacts-title">Контакты</h2>
+                <div class="phone-number">
+                    +7 812 612 11 61
+                </div>
+                <div class="contacts-grid">
+                    <div class="contact-card">
+                        <div class="contact-photo">КБ</div>
+                        <h3 class="contact-name" data-lang-ru="Блюм Кирилл Игоревич" data-lang-en="Mr. Kirill Blum" data-lang-cn="Mr. Kirill Blum">Блюм Кирилл Игоревич</h3>
+                        <div class="contact-position" data-lang="position1">Инженер по сертификации</div>
+                        <div class="contact-info">
+                            <strong data-lang="email-label">Email:</strong> 
+                            <a href="mailto:blum@technohim.com" class="contact-link">blum@technohim.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-photo">НС</div>
+                        <h3 class="contact-name" data-lang-ru="Сокуров Николай Борисович" data-lang-en="Mr. Nikolay Sokurov" data-lang-cn="Mr. Nikolay Sokurov">Сокуров Николай Борисович</h3>
+                        <div class="contact-position" data-lang="position2">Руководитель подразделения по сертификации</div>
+                        <div class="contact-info">
+                            <strong data-lang="email-label">Email:</strong> 
+                            <a href="mailto:sokurov@technohim.com" class="contact-link">sokurov@technohim.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p data-lang="footer-text">&copy; 2025 ЗАО "ИЦ "Технохим". Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Кнопка "В начало" -->
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24">
+            <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+        </svg>
+    </div>
+
+    <script>
+        // Объект с переводами для всех языков
+        const translations = {
+            ru: {
+                // Навигация
+                "about": "О компании",
+                "competencies": "Наши компетенции",
+                "advantages": "Наши преимущества",
+                "experience": "Опыт работы",
+                "reviews": "Отзывы заказчиков",
+                "contacts": "Контакты",
+                
+                // Герой секция
+                "company-info": "Обособленное подразделение ЗАО \"ИЦ \"Технохим\"",
+                "hero-title-line1": "Эксперты по сертификации",
+                "hero-title-line2": "ТР ТС",
+                "hero-description": "Разработка технической документации",
+                
+                // О компании
+                "about-title": "О компании",
+                "about-text1": "Мы - ведущий центр сертификации (обособленное подразделение крупной инжиниринговой компании) с многолетним опытом работы в области подтверждения соответствия продукции требованиям технических регламентов Таможенного союза ТР ТС, особенно ТР ТС 032 (оборудование, работающее под избыточным давлением), в т.ч. для использования продукции на опасных производственных объектах (ОПО).",
+                "about-text2": "Наше подразделение предоставляет полный комплекс услуг по сертификации и разработке технической документации для различных отраслей промышленности.",
+                "about-text3": "Профессионализм наших специалистов и глубокое понимание нормативной базы позволяют нам эффективно решать задачи любой сложности.",
+                
+                // Компетенции
+                "competencies-title": "Наши компетенции",
+                "competencies-description": "Мы предлагаем полный спектр услуг в области сертификации и технической документации",
+                "competency1-title": "Сертификация ТР ТС и лабораторные испытания",
+                "competency1-text": "Полный комплекс услуг по обязательной и добровольной сертификации продукции",
+                "competency2-title": "Разработка технической документации",
+                "competency2-text": "Разработка технической документации по ГОСТ 34347, ГОСТ 2.610, ГОСТ 2.601 и д.р. с последующей языковой адаптацией на английский язык",
+                "competency3-title": "Декларирование соответствия",
+                "competency3-text": "Оформление деклараций соответствия требованиям ТР ТС, а так же ПП353",
+                
+                // Преимущества
+                "advantages-title": "Наши преимущества",
+                "advantages-text1": "Мы предоставляем услуги \"под ключ\", а именно: разработка необходимых технических документов для сертификации, анализ предоставляемой заказчиком документации и ее корректировка (если необходима), разработка недостающих документов заказчика (в случае их отсутствия), организация технического аудита предприятия заказчика, где бы оно не находилось (в случае таких требований), организация доставки образцов продукции до лаборатории, в т.ч. процедуры таможенной очистки (у нас есть свои отделы логистики и таможенного оформления).",
+                "advantages-text2": "Владеем английским языком, в т.ч. техническом на уровне, необходимым для выполнения любых работ. 90% наших заказчиков, это Европейские, Американские, Азиатские компании, и не только.",
+                
+                // Опыт работы
+                "experience-title": "Опыт работы",
+                "experience1-title": "30 лет на рынке инжиниринга и поставок оборудования",
+                "experience1-text": "Многолетний опыт работы в инжиниринговой сфере",
+                "experience2-title": "10 лет на рынке сертификации",
+                "experience2-text": "Десятилетний опыт в области сертификации и разработки технических паспортов",
+                "experience3-title": "400+ завершенных проектов по сертификации",
+                "experience3-text": "Реализовано более 400 проектов по сертификации продукции",
+                "experience4-title": "Сопровождение экспортных поставок в Россию и другие страны Таможенного союза",
+                "experience4-text": "Специализация на рынках стран Евразийского экономического союза",
+                "experience5-title": "Референц лист предоставляется по запросу",
+                "experience5-text": "Полный перечень выполненных проектов доступен для ознакомления",
+                
+                // Отзывы
+                "reviews-title": "Отзывы заказчиков",
+                
+                // Контакты
+                "contacts-title": "Контакты",
+                "position1": "Инженер по сертификации",
+                "position2": "Руководитель подразделения по сертификации",
+                "email-label": "Email:",
+                
+                // Футер
+                "footer-text": "&copy; 2025 ЗАО \"ИЦ \"Технохим\". Все права защищены."
+            },
+            
+            en: {
+                // Navigation
+                "about": "About",
+                "competencies": "Our Competencies",
+                "advantages": "Our Advantages",
+                "experience": "Experience",
+                "reviews": "Customer Reviews",
+                "contacts": "Contacts",
+                
+                // Hero section
+                "company-info": "Separate division of JSC \"IC \"Technohim\"",
+                "hero-title-line1": "TR CU Certification",
+                "hero-title-line2": "Experts",
+                "hero-description": "Technical documentation development",
+                
+                // About
+                "about-title": "About Company",
+                "about-text1": "We are a leading certification center (a separate division of a large engineering company) with many years of experience in confirming product compliance with the requirements of the Customs Union technical regulations, especially TR CU 032 (equipment operating under excessive pressure), including for the use of products at hazardous production facilities.",
+                "about-text2": "Our division provides a full range of certification and technical documentation development services for various industries.",
+                "about-text3": "The professionalism of our specialists and deep understanding of the regulatory framework allow us to effectively solve tasks of any complexity.",
+                
+                // Competencies
+                "competencies-title": "Our Competencies",
+                "competencies-description": "We offer a full range of services in the field of certification and technical documentation",
+                "competency1-title": "TR CU Certification and Laboratory Testing",
+                "competency1-text": "Complete range of mandatory and voluntary product certification services",
+                "competency2-title": "Technical Documentation Development",
+                "competency2-text": "Development of technical documentation according to GOST 34347, GOST 2.610, GOST 2.601 and others with subsequent language adaptation to English",
+                "competency3-title": "Declaration of Conformity",
+                "competency3-text": "Preparation of declarations of conformity with TR CU requirements, as well as PP353",
+                
+                // Advantages
+                "advantages-title": "Our Advantages",
+                "advantages-text1": "We provide turnkey services, namely: development of necessary technical documents for certification, analysis of customer-provided documentation and its adjustment (if necessary), development of missing customer documents (if they are absent), organization of technical audit of the customer's enterprise, wherever it is located (in case of such requirements), organization of delivery of product samples to the laboratory, including customs clearance procedures (we have our own logistics and customs clearance departments).",
+                "advantages-text2": "We are proficient in English, including technical English at the level required to perform any work. 90% of our customers are European, American, Asian companies, and not only.",
+                
+                // Experience
+                "experience-title": "Work Experience",
+                "experience1-title": "30 years in the engineering and equipment supply market",
+                "experience1-text": "Many years of experience in the engineering field",
+                "experience2-title": "10 years in the certification market",
+                "experience2-text": "Ten years of experience in certification and technical passport development",
+                "experience3-title": "400+ completed certification projects",
+                "experience3-text": "More than 400 product certification projects implemented",
+                "experience4-title": "Support of export supplies to Russia and other Customs Union countries",
+                "experience4-text": "Specialization on the markets of the Eurasian Economic Union countries",
+                "experience5-title": "Reference list available upon request",
+                "experience5-text": "Complete list of completed projects available for review",
+                
+                // Reviews
+                "reviews-title": "Customer Reviews",
+                
+                // Contacts
+                "contacts-title": "Contacts",
+                "position1": "Certification Engineer",
+                "position2": "Head of Certification Division",
+                "email-label": "Email:",
+                
+                // Footer
+                "footer-text": "&copy; 2025 JSC \"IC \"Technohim\". All rights reserved."
+            },
+            
+            cn: {
+                // 导航
+                "about": "关于我们",
+                "competencies": "我们的能力",
+                "advantages": "我们的优势",
+                "experience": "工作经验",
+                "reviews": "客户评价",
+                "contacts": "联系方式",
+                
+                // 英雄部分
+                "company-info": "ЗАО \"ИЦ \"Технохим\" 的独立部门",
+                "hero-title-line1": "TR CU 认证",
+                "hero-title-line2": "专家",
+                "hero-description": "技术文档开发",
+                
+                // 关于我们
+                "about-title": "关于公司",
+                "about-text1": "我们是领先的认证中心（大型工程公司的独立部门），在确认产品符合关税同盟技术法规要求方面拥有多年经验，特别是TR CU 032（在超压下运行的设备），包括在危险生产设施中使用产品。",
+                "about-text2": "我们的部门为各行业提供认证和技术文档开发的全方位服务。",
+                "about-text3": "我们专家的专业精神和对监管框架的深刻理解使我们能够有效解决任何复杂任务。",
+                
+                // 能力
+                "competencies-title": "我们的能力",
+                "competencies-description": "我们提供认证和技术文档领域的全方位服务",
+                "competency1-title": "TR CU 认证和实验室测试",
+                "competency1-text": "强制性和自愿性产品认证的完整服务范围",
+                "competency2-title": "技术文档开发",
+                "competency2-text": "根据GOST 34347、GOST 2.610、GOST 2.601等开发技术文档，并随后进行英语语言适配",
+                "competency3-title": "符合性声明",
+                "competency3-text": "准备符合TR CU要求以及PP353的符合性声明",
+                
+                // 优势
+                "advantages-title": "我们的优势",
+                "advantages-text1": "我们提供全方位服务，即：开发认证所需的必要技术文件，分析客户提供的文件并进行调整（如有必要），开发客户缺失的文件（如果缺少），组织客户企业的技术审计，无论其位于何处（如有此类要求），组织将产品样品交付到实验室，包括清关程序（我们有自己的物流和清关部门）。",
+                "advantages-text2": "我们精通英语，包括技术英语，达到执行任何工作所需的水平。我们的客户90%是欧洲、美国、亚洲公司等。",
+                
+                // 经验
+                "experience-title": "工作经验",
+                "experience1-title": "工程和设备供应市场30年",
+                "experience1-text": "工程领域多年经验",
+                "experience2-title": "认证市场10年",
+                "experience2-text": "认证和技术护照开发方面的十年经验",
+                "experience3-title": "400+ 完成认证项目",
+                "experience3-text": "实施了400多个产品认证项目",
+                "experience4-title": "支持向俄罗斯和其他关税同盟国家的出口供应",
+                "experience4-text": "专注于欧亚经济联盟国家市场",
+                "experience5-title": "参考列表可根据要求提供",
+                "experience5-text": "可查看完整已完成项目列表",
+                
+                // 评价
+                "reviews-title": "客户评价",
+                
+                // 联系方式
+                "contacts-title": "联系方式",
+                "position1": "认证工程师",
+                "position2": "认证部门主管",
+                "email-label": "电子邮件:",
+                
+                // 页脚
+                "footer-text": "&copy; 2025 ЗАО \"ИЦ \"Технохим\"。保留所有权利。"
+            }
+        };
+
+        // Функция для переключения языка
+        function setLanguage(lang) {
+            // Обновляем все элементы с data-lang атрибутом
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.value = translations[lang][key];
+                    } else {
+                        element.innerHTML = translations[lang][key];
+                    }
+                }
+            });
+            
+            // Обновляем имена контактов для русского и китайского языков
+            document.querySelectorAll('.contact-name').forEach(element => {
+                const name = element.getAttribute(`data-lang-${lang}`);
+                if (name) {
+                    element.textContent = name;
+                }
+            });
+            
+            // Обновляем активную кнопку языка
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add('active');
+            
+            // Сохраняем выбранный язык в localStorage
+            localStorage.setItem('preferred-language', lang);
+            
+            // Обновляем атрибут lang у html элемента
+            document.documentElement.lang = lang;
+        }
+
+        // Инициализация языка при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferred-language') || 'ru';
+            setLanguage(savedLang);
+            
+            // Добавляем обработчики событий для кнопок переключения языка
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    setLanguage(lang);
+                });
+            });
+
+            // Инициализация функционала отзывов
+            initReviews();
+        });
+
+        // Функционал для отзывов
+        function initReviews() {
+            const modal = document.getElementById("reviewModal");
+            const modalImg = document.getElementById("modalImage");
+            const closeBtn = document.querySelector(".review-modal-close");
+            
+            // Обработчики кликов на миниатюры отзывов
+            document.querySelectorAll('.review-thumb').forEach(thumb => {
+                thumb.addEventListener('click', function() {
+                    modal.style.display = "block";
+                    modalImg.src = this.src;
+                    modalImg.alt = this.alt;
+                    
+                    // Для повернутых изображений применяем поворот и в модальном окне
+                    if (this.src.includes('2r.jpg') || this.src.includes('3r.jpg')) {
+                        modalImg.classList.add('rotated');
+                    } else {
+                        modalImg.classList.remove('rotated');
+                    }
+                });
+            });
+            
+            // Закрытие модального окна
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = "none";
+            });
+            
+            // Закрытие при клике вне изображения
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = "none";
+                }
+            });
+            
+            // Закрытие по клавише Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape" && modal.style.display === "block") {
+                    modal.style.display = "none";
+                }
+            });
+        }
+
+        // Плавная прокрутка к якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Кнопка "В начало"
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Проверка загрузки изображений
+        window.addEventListener('load', function() {
+            const images = ['1.jpg', '2.jpg', '3.jpg', '1r.jpg', '2r.jpg', '3r.jpg', '4r.jpg', '5r.jpg', '6r.jpg'];
+            let loadedCount = 0;
+            
+            images.forEach(img => {
+                const testImg = new Image();
+                testImg.onload = function() {
+                    loadedCount++;
+                    console.log(`✅ ${img} загружена`);
+                };
+                testImg.onerror = function() {
+                    console.log(`❌ Ошибка загрузки: ${img}`);
+                };
+                testImg.src = img;
+            });
+        });
+    </script>
+</body>
+</html>
